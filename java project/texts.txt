@@ -1,0 +1,4 @@
+PS D:\Projects\java project\demo> .\mvnw.cmd clean          
+                         .\mvnw.cmd spring-boot:run
+                         http://localhost:8080/index.html
+                         http://localhost:8080/admin.html

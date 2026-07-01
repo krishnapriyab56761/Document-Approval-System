@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Document Approval System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>📄 Document Approval System</h1>
+
+    <div class="card">
+       <h2>Document Approval Dashboard</h2>
+
+<input type="text" id="title" placeholder="Document Title">
+<br><br>
+
+<textarea id="content" placeholder="Document Content"></textarea>
+<br><br>
+
+<button onclick="addDocument()">Submit Document</button>
+
+<h3>Documents</h3>
+
+<table border="1" id="docTable">
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Content</th>
+<th>Status</th>
+
+</tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+<script src="script.js"></script>
+</body>
+</html>

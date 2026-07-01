@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login - Document Approval System</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#667eea,#764ba2);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+.login-container{
+background:white;
+padding:40px;
+width:350px;
+border-radius:12px;
+box-shadow:0 15px 30px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+.login-container h2{
+margin-bottom:20px;
+color:#333;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#667eea;
+border:none;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#5563d1;
+}
+
+.footer{
+margin-top:15px;
+font-size:12px;
+color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+<h2>Document Approval System</h2>
+
+<input type="text" id="username" placeholder="Enter Username">
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<button onclick="login()">Login</button>
+
+<div class="footer">
+Admin / User Login Portal
+</div>
+
+</div>
+
+<script>
+
+function login(){
+
+let username=document.getElementById("username").value;
+let password=document.getElementById("password").value;
+
+fetch("http://localhost:8080/login",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+username:username,
+password:password
+})
+})
+.then(res=>res.json())
+.then(data=>{
+
+if(data.role==="ADMIN"){
+window.location="admin.html";
+}
+else if(data.role==="USER"){
+window.location="index.html";
+}
+else{
+alert("Invalid Login");
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
